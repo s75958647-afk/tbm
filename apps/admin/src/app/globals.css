@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tnm-emerald: #005522;
+  --tnm-deep-forest: #003B1B;
+  --tnm-royal-gold: #D6A326;
+  --tnm-light-gold: #F4D77A;
+  --tnm-warm-ivory: #FFFDF5;
+  --tnm-soft-mint: #E8F4E9;
+  --tnm-text-primary: #18251D;
+  --tnm-text-secondary: #68756C;
+  --tnm-bg: #F7F8F4;
+}
+
+body {
+  background-color: var(--tnm-bg);
+  color: var(--tnm-text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle Islamic geometric lattice accent */
+.islamic-pattern {
+  background-image: radial-gradient(rgba(214, 163, 38, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(0, 85, 34, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+@layer components {
+  .tnm-card {
+    @apply rounded-2xl border border-[#DCE5DD] bg-white shadow-sm;
+  }
+
+  .tnm-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#005522] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#003B1B] active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .tnm-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#D6A326] px-4 py-2.5 text-sm font-semibold text-[#18251D] shadow-sm transition hover:bg-[#c2911d] active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .tnm-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE5DD] bg-white px-4 py-2.5 text-sm font-medium text-[#18251D] transition hover:bg-[#E8F4E9];
+  }
+
+  .tnm-input {
+    @apply w-full rounded-xl border border-[#DCE5DD] bg-[#FFFDF5] px-3.5 py-2.5 text-sm text-[#18251D] placeholder:text-[#68756C]/70 transition focus:border-[#005522] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#005522]/15;
+  }
+}

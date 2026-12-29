@@ -1,0 +1,26 @@
+{
+  "name": "Taleemat-e-Naqshbandiya (TNM) — Super Admin Portal",
+  "short_name": "TNM Admin",
+  "description": "Spiritual Learning, Zikr & Muraqabah Management Platform",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#003B1B",
+  "theme_color": "#005522",
+  "categories": ["education", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "/brand/tnm-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/tnm-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

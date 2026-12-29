@@ -1,0 +1,17 @@
+{
+  "name": "tnm-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Taleemat-e-Naqshbandiya (TNM) — Multi-Application Spiritual Learning, Zikr & Muraqabah Platform",
+  "packageManager": "pnpm@10.23.0",
+  "scripts": {
+    "dev:admin": "pnpm --filter @tnm/admin dev",
+    "build:admin": "pnpm --filter @tnm/admin build",
+    "dev:mobile": "pnpm --filter @tnm/mobile start",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
