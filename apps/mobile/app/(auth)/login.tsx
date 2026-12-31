@@ -14,9 +14,11 @@ import {
 import { Link, useRouter } from 'expo-router';
 import { TNM_COLORS } from '@tnm/shared';
 import { supabase } from '@/lib/supabase';
+import { useAuth } from '@/context/AuthContext';
 
 export default function MemberLoginScreen() {
   const router = useRouter();
+  const { refresh } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,11 +30,13 @@ export default function MemberLoginScreen() {
     }
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setLoading(false);
     if (error) {
+      setLoading(false);
       Alert.alert('Login Failed', error.message);
       return;
     }
+    await refresh();
+    setLoading(false);
     router.replace('/');
   }
 

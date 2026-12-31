@@ -13,6 +13,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
+import { useAdminLang } from '@/components/LanguageContext';
 
 const PIE_COLORS = ['#005522', '#D6A326', '#B42318', '#68756C'];
 
@@ -23,19 +24,27 @@ export function DashboardCharts({
   stageDistribution: Array<{ stage: string; members: number }>;
   statusBreakdown: Array<{ name: string; value: number }>;
 }) {
+  const { L } = useAdminLang();
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="tnm-card p-5 lg:col-span-2">
         <h3 className="text-sm font-semibold text-[#18251D] mb-1">
-          Members by Stage (Stages 1–35)
+          {L('Members by Stage (Stages 1–35)', 'درجات کے لحاظ سے اراکین (درجہ 1 تا 35)')}
         </h3>
         <p className="text-xs text-[#68756C] mb-4">
-          Live distribution of active members across spiritual progression stages
+          {L(
+            'Live distribution of active members across spiritual progression stages',
+            'روحانی درجات میں فعال اراکین کی براہِ راست تقسیم'
+          )}
         </p>
-        <div className="h-64 w-full">
+        <div className="h-64 w-full" dir="ltr">
           {stageDistribution.length === 0 ? (
             <div className="h-full flex items-center justify-center text-xs text-[#68756C]">
-              No active stage assignments yet. Approve members to populate this chart.
+              {L(
+                'No active stage assignments yet. Approve members to populate this chart.',
+                'ابھی تک کوئی فعال درجہ تفویض نہیں ہوا۔ اس چارٹ کے لیے اراکین کو منظور کریں۔'
+              )}
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
@@ -44,7 +53,13 @@ export function DashboardCharts({
                 <XAxis dataKey="stage" tick={{ fontSize: 11, fill: '#68756C' }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#68756C' }} />
                 <Tooltip cursor={{ fill: 'rgba(0, 85, 34, 0.06)' }} />
-                <Bar dataKey="members" fill="#005522" radius={[6, 6, 0, 0]} maxBarSize={48} />
+                <Bar
+                  dataKey="members"
+                  name={L('Members', 'اراکین')}
+                  fill="#005522"
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={48}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -53,15 +68,18 @@ export function DashboardCharts({
 
       <div className="tnm-card p-5">
         <h3 className="text-sm font-semibold text-[#18251D] mb-1">
-          Membership Status Breakdown
+          {L('Membership Status Breakdown', 'رکنیت کی حیثیت کی تفصیل')}
         </h3>
         <p className="text-xs text-[#68756C] mb-4">
-          Approved, Pending, Rejected, and Suspended accounts
+          {L(
+            'Approved, Pending, Rejected, and Suspended accounts',
+            'منظور شدہ، زیرِ التواء، مسترد اور معطل اکاؤنٹس'
+          )}
         </p>
-        <div className="h-64 w-full">
+        <div className="h-64 w-full" dir="ltr">
           {statusBreakdown.every((s) => s.value === 0) ? (
             <div className="h-full flex items-center justify-center text-xs text-[#68756C]">
-              No member registrations recorded yet.
+              {L('No member registrations recorded yet.', 'ابھی تک کوئی رکنیت رجسٹر نہیں ہوئی۔')}
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
@@ -83,7 +101,12 @@ export function DashboardCharts({
                   ))}
                 </Pie>
                 <Tooltip />
-                <Legend verticalAlign="bottom" height={28} iconType="circle" wrapperStyle={{ fontSize: '11px' }} />
+                <Legend
+                  verticalAlign="bottom"
+                  height={28}
+                  iconType="circle"
+                  wrapperStyle={{ fontSize: '11px' }}
+                />
               </PieChart>
             </ResponsiveContainer>
           )}

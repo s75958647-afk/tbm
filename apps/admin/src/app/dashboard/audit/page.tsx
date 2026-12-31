@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { FileSearch } from 'lucide-react';
+import { useAdminLang } from '@/components/LanguageContext';
 
 export default function AuditLogsPage() {
+  const { L } = useAdminLang();
   const [logs, setLogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,9 +21,9 @@ export default function AuditLogsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#18251D]">Security & Administrative Audit Logs</h1>
+        <h1 className="font-serif text-2xl font-bold text-[#18251D]">{L('Security & Administrative Audit Logs', 'سیکیورٹی اور انتظامی آڈٹ لاگز')}</h1>
         <p className="text-sm text-[#68756C]">
-          Immutable record of approvals, role changes, content publishing, and schedule updates
+          {L('Immutable record of approvals, role changes, content publishing, and schedule updates', 'منظوریوں، کردار کی تبدیلیوں، مواد کی اشاعت اور شیڈول کی تازہ کاریوں کا غیر متبدل ریکارڈ')}
         </p>
       </div>
 
@@ -29,17 +31,17 @@ export default function AuditLogsPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F7F8F4] text-xs uppercase text-[#68756C] border-b border-[#DCE5DD]">
             <tr>
-              <th className="px-4 py-3">Timestamp</th>
-              <th className="px-4 py-3">Actor</th>
-              <th className="px-4 py-3">Action</th>
-              <th className="px-4 py-3">Resource</th>
+              <th className="px-4 py-3">{L('Timestamp', 'وقت')}</th>
+              <th className="px-4 py-3">{L('Actor', 'صارف')}</th>
+              <th className="px-4 py-3">{L('Action', 'عمل')}</th>
+              <th className="px-4 py-3">{L('Resource', 'وسیلہ')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#DCE5DD]">
             {loading ? (
-              <tr><td colSpan={4} className="p-8 text-center text-[#68756C]">Loading audit trail...</td></tr>
+              <tr><td colSpan={4} className="p-8 text-center text-[#68756C]">{L('Loading audit trail...', 'آڈٹ ریکارڈ لوڈ ہو رہا ہے...')}</td></tr>
             ) : logs.length === 0 ? (
-              <tr><td colSpan={4} className="p-8 text-center text-[#68756C]">No audit logs recorded yet.</td></tr>
+              <tr><td colSpan={4} className="p-8 text-center text-[#68756C]">{L('No audit logs recorded yet.', 'ابھی تک کوئی آڈٹ لاگ ریکارڈ نہیں ہوا۔')}</td></tr>
             ) : (
               logs.map((l) => (
                 <tr key={l.id}>

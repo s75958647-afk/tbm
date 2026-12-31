@@ -47,11 +47,28 @@ const ADMIN_STRINGS: Record<AdminLang, Record<string, string>> = {
   },
 };
 
+const STATUS_UR: Record<string, string> = {
+  approved: 'منظور شدہ',
+  pending: 'زیرِ التواء',
+  rejected: 'مسترد',
+  suspended: 'معطل',
+  published: 'شائع شدہ',
+  draft: 'مسودہ',
+  archived: 'محفوظ شدہ',
+  active: 'فعال',
+  inactive: 'غیر فعال',
+  completed: 'مکمل',
+  late: 'تاخیر سے',
+  on_time: 'بروقت',
+};
+
 interface LangContextValue {
   lang: AdminLang;
   isRtl: boolean;
   setLang: (l: AdminLang) => void;
   tr: (key: string) => string;
+  L: (en: string, ur: string) => string;
+  statusLabel: (status: string) => string;
 }
 
 const LangContext = createContext<LangContextValue | null>(null);
@@ -76,9 +93,14 @@ export function AdminLanguageProvider({ children }: { children: React.ReactNode 
   }
 
   const tr = (key: string) => ADMIN_STRINGS[lang][key] ?? ADMIN_STRINGS.en[key] ?? key;
+  const L = (en: string, ur: string) => (lang === 'ur' ? ur : en);
+  const statusLabel = (status: string) => {
+    if (lang !== 'ur') return status;
+    return STATUS_UR[status.toLowerCase()] ?? status;
+  };
 
   return (
-    <LangContext.Provider value={{ lang, isRtl: lang === 'ur', setLang, tr }}>
+    <LangContext.Provider value={{ lang, isRtl: lang === 'ur', setLang, tr, L, statusLabel }}>
       {children}
     </LangContext.Provider>
   );

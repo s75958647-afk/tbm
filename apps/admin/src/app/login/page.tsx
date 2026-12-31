@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, Suspense } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ShieldCheck, Lock, Mail, AlertCircle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, AlertCircle, CheckCircle2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 function AdminLoginForm() {
@@ -28,7 +29,10 @@ function AdminLoginForm() {
 
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: authErr } = await supabase.auth.signInWithPassword({ email, password });
+      const { error: authErr } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
       if (authErr) {
         setError(authErr.message);
         setLoading(false);
@@ -52,7 +56,7 @@ function AdminLoginForm() {
 
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email, {
+      const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: `${window.location.origin}/login`,
       });
       if (resetErr) {
@@ -70,6 +74,15 @@ function AdminLoginForm() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#003B1B] islamic-pattern px-4 py-10">
       <div className="w-full max-w-md rounded-3xl border border-[#D6A326]/40 bg-[#FFFDF5] p-8 sm:p-9 shadow-2xl">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#68756C] hover:text-[#005522] transition"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to Home
+          </Link>
+        </div>
         <div className="flex flex-col items-center text-center mb-8">
           <div className="h-24 w-24 rounded-full p-1 bg-white shadow-md ring-2 ring-[#D6A326]/60 mb-4 overflow-hidden">
             <img

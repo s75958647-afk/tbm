@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { Plus, CheckCircle2, XCircle } from 'lucide-react';
+import { useAdminLang } from '@/components/LanguageContext';
 
 export default function PracticeManagementPage() {
+  const { L, statusLabel } = useAdminLang();
   const [data, setData] = useState<any>({
     zikrActivities: [],
     muraqabahActivities: [],
@@ -45,7 +47,12 @@ export default function PracticeManagementPage() {
       body: JSON.stringify({ type: 'zikr_activity', ...zikrForm }),
     });
     if (res.ok) {
-      setNotice('Zikr activity created with locked member targets.');
+      setNotice(
+        L(
+          'Zikr activity created with locked member targets.',
+          'مقفل رکن اہداف کے ساتھ ذکر کی سرگرمی تخلیق کر دی گئی۔'
+        )
+      );
       setZikrForm((f) => ({ ...f, title: '', title_ur: '' }));
       load();
     }
@@ -60,7 +67,7 @@ export default function PracticeManagementPage() {
       body: JSON.stringify({ type: 'muraqabah_activity', ...muraqabahForm }),
     });
     if (res.ok) {
-      setNotice('Muraqabah session activity created.');
+      setNotice(L('Muraqabah session activity created.', 'مراقبہ نشست کی سرگرمی تخلیق کر دی گئی۔'));
       setMuraqabahForm((f) => ({ ...f, title: '', title_ur: '' }));
       load();
     }
@@ -78,7 +85,12 @@ export default function PracticeManagementPage() {
       }),
     });
     if (res.ok) {
-      setNotice(`Late submission exception ${decision}.`);
+      setNotice(
+        L(
+          `Late submission exception ${decision}.`,
+          `تاخیر سے جمع کرانے کی استثناء ${statusLabel(decision)} کر دی گئی۔`
+        )
+      );
       load();
     }
   }
@@ -86,9 +98,14 @@ export default function PracticeManagementPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#18251D]">Zikr & Muraqabah Management</h1>
+        <h1 className="font-serif text-2xl font-bold text-[#18251D]">
+          {L('Zikr & Muraqabah Management', 'ذکر و مراقبہ کا انتظام')}
+        </h1>
         <p className="text-sm text-[#68756C]">
-          Define immutable member targets, review late exception requests, and monitor submissions
+          {L(
+            'Define immutable member targets, review late exception requests, and monitor submissions',
+            'اراکین کے مستقل اہداف مقرر کریں، تاخیر کی استثناء درخواستوں کا جائزہ لیں، اور اندراجات کی نگرانی کریں'
+          )}
         </p>
       </div>
 
@@ -100,7 +117,9 @@ export default function PracticeManagementPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form onSubmit={createZikr} className="tnm-card p-5 space-y-3">
-          <h2 className="font-semibold text-[#18251D]">Add Assigned Zikr Activity</h2>
+          <h2 className="font-semibold text-[#18251D]">
+            {L('Add Assigned Zikr Activity', 'تفویض کردہ ذکر کی سرگرمی شامل کریں')}
+          </h2>
           <select
             value={zikrForm.application_id}
             onChange={(e) => setZikrForm({ ...zikrForm, application_id: e.target.value })}
@@ -111,13 +130,13 @@ export default function PracticeManagementPage() {
           </select>
           <input
             required
-            placeholder="Activity Title (English)"
+            placeholder={L('Activity Title (English)', 'سرگرمی کا عنوان (انگریزی)')}
             value={zikrForm.title}
             onChange={(e) => setZikrForm({ ...zikrForm, title: e.target.value })}
             className="tnm-input"
           />
           <input
-            placeholder="Activity Title (Urdu - optional)"
+            placeholder={L('Activity Title (Urdu - optional)', 'سرگرمی کا عنوان (اردو - اختیاری)')}
             value={zikrForm.title_ur}
             onChange={(e) => setZikrForm({ ...zikrForm, title_ur: e.target.value })}
             className="tnm-input text-right"
@@ -125,7 +144,7 @@ export default function PracticeManagementPage() {
           />
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-[#68756C]">Target Quantity</label>
+              <label className="text-xs text-[#68756C]">{L('Target Quantity', 'مطلوبہ تعداد')}</label>
               <input
                 type="number"
                 min={1}
@@ -135,7 +154,7 @@ export default function PracticeManagementPage() {
               />
             </div>
             <div>
-              <label className="text-xs text-[#68756C]">Target Duration (min)</label>
+              <label className="text-xs text-[#68756C]">{L('Target Duration (min)', 'مطلوبہ دورانیہ (منٹ)')}</label>
               <input
                 type="number"
                 min={0}
@@ -146,12 +165,14 @@ export default function PracticeManagementPage() {
             </div>
           </div>
           <button type="submit" className="tnm-btn-primary">
-            <Plus className="h-4 w-4" /> Create Zikr Activity
+            <Plus className="h-4 w-4" /> {L('Create Zikr Activity', 'ذکر کی سرگرمی بنائیں')}
           </button>
         </form>
 
         <form onSubmit={createMuraqabah} className="tnm-card p-5 space-y-3">
-          <h2 className="font-semibold text-[#18251D]">Add Assigned Muraqabah Activity</h2>
+          <h2 className="font-semibold text-[#18251D]">
+            {L('Add Assigned Muraqabah Activity', 'تفویض کردہ مراقبہ کی سرگرمی شامل کریں')}
+          </h2>
           <select
             value={muraqabahForm.application_id}
             onChange={(e) => setMuraqabahForm({ ...muraqabahForm, application_id: e.target.value })}
@@ -162,13 +183,13 @@ export default function PracticeManagementPage() {
           </select>
           <input
             required
-            placeholder="Muraqabah Session Title (English)"
+            placeholder={L('Muraqabah Session Title (English)', 'مراقبہ نشست کا عنوان (انگریزی)')}
             value={muraqabahForm.title}
             onChange={(e) => setMuraqabahForm({ ...muraqabahForm, title: e.target.value })}
             className="tnm-input"
           />
           <input
-            placeholder="Session Title (Urdu - optional)"
+            placeholder={L('Session Title (Urdu - optional)', 'نشست کا عنوان (اردو - اختیاری)')}
             value={muraqabahForm.title_ur}
             onChange={(e) => setMuraqabahForm({ ...muraqabahForm, title_ur: e.target.value })}
             className="tnm-input text-right"
@@ -176,7 +197,7 @@ export default function PracticeManagementPage() {
           />
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-[#68756C]">Target Sessions</label>
+              <label className="text-xs text-[#68756C]">{L('Target Sessions', 'مطلوبہ نشستیں')}</label>
               <input
                 type="number"
                 min={1}
@@ -186,7 +207,7 @@ export default function PracticeManagementPage() {
               />
             </div>
             <div>
-              <label className="text-xs text-[#68756C]">Required Duration (min)</label>
+              <label className="text-xs text-[#68756C]">{L('Required Duration (min)', 'لازمی دورانیہ (منٹ)')}</label>
               <input
                 type="number"
                 min={1}
@@ -197,16 +218,20 @@ export default function PracticeManagementPage() {
             </div>
           </div>
           <button type="submit" className="tnm-btn-primary">
-            <Plus className="h-4 w-4" /> Create Muraqabah Activity
+            <Plus className="h-4 w-4" /> {L('Create Muraqabah Activity', 'مراقبہ کی سرگرمی بنائیں')}
           </button>
         </form>
       </div>
 
       {/* Late Exception Approvals */}
       <div className="tnm-card p-5">
-        <h2 className="font-semibold text-[#18251D] mb-3">Late Submission Exception Requests</h2>
+        <h2 className="font-semibold text-[#18251D] mb-3">
+          {L('Late Submission Exception Requests', 'تاخیر سے جمع کرانے کی استثناء درخواستیں')}
+        </h2>
         {(data.exceptions ?? []).length === 0 ? (
-          <p className="text-sm text-[#68756C]">No exception requests recorded.</p>
+          <p className="text-sm text-[#68756C]">
+            {L('No exception requests recorded.', 'کوئی استثناء درخواست ریکارڈ نہیں کی گئی۔')}
+          </p>
         ) : (
           <div className="divide-y divide-[#DCE5DD]">
             {data.exceptions.map((ex: any) => (
@@ -215,15 +240,17 @@ export default function PracticeManagementPage() {
                   <div className="text-sm font-semibold">
                     {ex.profiles?.full_name} ({ex.profiles?.member_code}) · {ex.activity_type} · {ex.activity_date}
                   </div>
-                  <div className="text-xs text-[#68756C]">{ex.reason} — Status: <strong className="capitalize">{ex.status}</strong></div>
+                  <div className="text-xs text-[#68756C]">
+                    {ex.reason} — {L('Status:', 'حیثیت:')} <strong className="capitalize">{statusLabel(ex.status)}</strong>
+                  </div>
                 </div>
                 {ex.status === 'pending' && (
                   <div className="flex gap-2">
                     <button onClick={() => reviewException(ex.id, 'approved')} className="tnm-btn-primary text-xs px-3 py-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Approve (48h)
+                      <CheckCircle2 className="h-3.5 w-3.5" /> {L('Approve (48h)', 'منظور کریں (48 گھنٹے)')}
                     </button>
                     <button onClick={() => reviewException(ex.id, 'rejected')} className="rounded-xl bg-red-700 px-3 py-1.5 text-xs font-semibold text-white">
-                      <XCircle className="h-3.5 w-3.5 inline mr-1" /> Reject
+                      <XCircle className="h-3.5 w-3.5 inline mr-1" /> {L('Reject', 'مسترد کریں')}
                     </button>
                   </div>
                 )}

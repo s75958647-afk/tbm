@@ -93,7 +93,7 @@ function AdminShellInner({
   applications: ApplicationRecord[];
   children: React.ReactNode;
 }) {
-  const { lang, isRtl, setLang, tr } = useAdminLang();
+  const { lang, isRtl, setLang, tr, L } = useAdminLang();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -233,7 +233,7 @@ function AdminShellInner({
           <div className="mb-3 px-1">
             <div className="text-xs font-semibold text-white truncate">{admin.fullName}</div>
             <div className="text-[11px] text-[#F4D77A] truncate">
-              {admin.isMainSuperAdmin ? 'Main Super Admin' : admin.roleNames.join(', ')}
+              {admin.isMainSuperAdmin ? L('Main Super Admin', 'مین سپر ایڈمن') : admin.roleNames.join(', ')}
             </div>
           </div>
           <button
@@ -345,7 +345,7 @@ function AdminShellInner({
               className="flex flex-col items-center justify-center rounded-xl min-h-[48px] py-1 text-[10px] font-semibold text-[#68756C] active:scale-95"
             >
               <Menu className="h-5 w-5 mb-0.5" />
-              <span>More</span>
+              <span>{L('More', 'مزید')}</span>
             </button>
           </div>
         </nav>

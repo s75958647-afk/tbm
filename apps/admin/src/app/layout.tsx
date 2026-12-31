@@ -27,8 +27,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased bg-[#F7F8F4] text-[#18251D] min-h-screen">
+    <html lang="en" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className="font-sans antialiased bg-[#F7F8F4] text-[#18251D] min-h-screen"
+      >
         {children}
         <PwaRegistrar />
       </body>

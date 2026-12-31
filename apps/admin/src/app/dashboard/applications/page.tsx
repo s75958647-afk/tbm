@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AppWindow, Plus, Palette, Upload, RotateCcw, Check, ShieldAlert } from 'lucide-react';
+import { useAdminLang } from '@/components/LanguageContext';
 
 interface ThemeConfig {
   primary: string;
@@ -74,6 +75,7 @@ const THEME_PRESETS: Array<{ name: string; theme: ThemeConfig }> = [
 ];
 
 export default function ApplicationsPage() {
+  const { L } = useAdminLang();
   const [apps, setApps] = useState<any[]>([]);
   const [editingApp, setEditingApp] = useState<any | null>(null);
   const [editForm, setEditForm] = useState<{
@@ -135,9 +137,9 @@ export default function ApplicationsPage() {
     setUploading(false);
     if (res.ok && json.logoUrl) {
       setEditForm({ ...editForm, logo_url: json.logoUrl });
-      setMsg('Logo uploaded to Supabase Storage. Click Save Branding to apply.');
+      setMsg(L('Logo uploaded to Supabase Storage. Click Save Branding to apply.', 'لوگو سپا بیس اسٹوریج پر اپ لوڈ ہو گیا۔ لاگو کرنے کے لیے برانڈنگ محفوظ کریں پر کلک کریں۔'));
     } else {
-      setMsg(json.error ?? 'Failed to upload logo');
+      setMsg(json.error ?? L('Failed to upload logo', 'لوگو اپ لوڈ کرنے میں ناکامی'));
     }
   }
 
@@ -154,12 +156,12 @@ export default function ApplicationsPage() {
     const json = await res.json();
     setSaving(false);
     if (res.ok) {
-      setMsg(`White-label branding & theme saved for ${editForm.name}.`);
+      setMsg(L(`White-label branding & theme saved for ${editForm.name}.`, `${editForm.name} کے لیے وائٹ لیبل برانڈنگ اور تھیم محفوظ ہو گئی۔`));
       setEditingApp(null);
       setEditForm(null);
       load();
     } else {
-      setMsg(json.error ?? 'Failed to save branding');
+      setMsg(json.error ?? L('Failed to save branding', 'برانڈنگ محفوظ کرنے میں ناکامی'));
     }
   }
 
@@ -171,7 +173,7 @@ export default function ApplicationsPage() {
       body: JSON.stringify(form),
     });
     if (res.ok) {
-      setMsg('New white-label spiritual programme provisioned with isolated Stages 1–35 and schedule.');
+      setMsg(L('New white-label spiritual programme provisioned with isolated Stages 1–35 and schedule.', 'الگ تھلگ درجات 1 تا 35 اور شیڈول کے ساتھ نیا وائٹ لیبل روحانی پروگرام تیار کر دیا گیا۔'));
       setForm({ slug: '', name: '', short_name: '', description: '', android_package_name: '', ios_bundle_id: '' });
       load();
     }
@@ -180,9 +182,9 @@ export default function ApplicationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#18251D]">Multi-Application & White-Label Branding</h1>
+        <h1 className="font-serif text-2xl font-bold text-[#18251D]">{L('Multi-Application & White-Label Branding', 'ملٹی ایپلیکیشن اور وائٹ لیبل برانڈنگ')}</h1>
         <p className="text-sm text-[#68756C]">
-          Manage Taleemat-e-Naqshbandiya (TNM) and white-label isolated apps for partner agencies with custom names, logos, and themes
+          {L('Manage Taleemat-e-Naqshbandiya (TNM) and white-label isolated apps for partner agencies with custom names, logos, and themes', 'تعلیماتِ نقشبندیہ (TNM) اور شراکت دار اداروں کے لیے حسبِ ضرورت نام، لوگو اور تھیمز کے ساتھ الگ وائٹ لیبل ایپس کا انتظام کریں')}
         </p>
       </div>
 
@@ -217,7 +219,7 @@ export default function ApplicationsPage() {
                   <span className="text-xs text-[#68756C] font-mono">{app.slug}</span>
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#18251D]">{app.name}</h3>
-                <p className="text-xs text-[#68756C]">{app.description || 'Isolated white-label spiritual tenant'}</p>
+                <p className="text-xs text-[#68756C]">{app.description || L('Isolated white-label spiritual tenant', 'الگ تھلگ وائٹ لیبل روحانی ایپلیکیشن')}</p>
 
                 {/* Swatch preview */}
                 <div className="flex items-center gap-1.5 pt-1">
@@ -234,14 +236,14 @@ export default function ApplicationsPage() {
 
               <div className="pt-3 border-t border-[#DCE5DD] flex items-center justify-between gap-2">
                 <span className="text-[11px] font-mono text-[#68756C] truncate">
-                  {app.android_package_name || 'Package unconfigured'}
+                  {app.android_package_name || L('Package unconfigured', 'پیکیج غیر ترتیب شدہ')}
                 </span>
                 <button
                   type="button"
                   onClick={() => openCustomizer(app)}
                   className="tnm-btn-outline text-xs py-1.5 px-3 shrink-0"
                 >
-                  <Palette className="h-3.5 w-3.5 text-[#005522]" /> Customize Brand
+                  <Palette className="h-3.5 w-3.5 text-[#005522]" /> {L('Customize Brand', 'برانڈ حسبِ ضرورت بنائیں')}
                 </button>
               </div>
             </div>
@@ -256,14 +258,14 @@ export default function ApplicationsPage() {
             <div>
               <h2 className="font-serif text-xl font-bold text-[#18251D] flex items-center gap-2">
                 <Palette className="h-5 w-5 text-[#005522]" />
-                White-Label Brand & Theme Studio — {editingApp.name}
+                {L('White-Label Brand & Theme Studio', 'وائٹ لیبل برانڈ اور تھیم اسٹوڈیو')} — {editingApp.name}
               </h2>
               <p className="text-xs text-[#68756C]">
-                Customize app name, logo, package IDs, and colour palette dynamically for both Web Portal and Mobile App
+                {L('Customize app name, logo, package IDs, and colour palette dynamically for both Web Portal and Mobile App', 'ویب پورٹل اور موبائل ایپ دونوں کے لیے ایپ کا نام، لوگو، پیکیج آئی ڈیز اور رنگوں کی ترتیب تبدیل کریں')}
               </p>
             </div>
             <button type="button" onClick={() => { setEditingApp(null); setEditForm(null); }} className="tnm-btn-outline text-xs py-1.5">
-              Close
+              {L('Close', 'بند کریں')}
             </button>
           </div>
 
@@ -271,7 +273,7 @@ export default function ApplicationsPage() {
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
               <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
               <span>
-                <strong>Official TNM Brand Protection:</strong> Taleemat-e-Naqshbandiya (TNM) should preserve its official logo and emerald/gold palette. For partner agencies or sister programmes, provision a new application below and customize its branding freely.
+                <strong>{L('Official TNM Brand Protection:', 'سرکاری TNM برانڈ تحفظ:')}</strong> {L('Taleemat-e-Naqshbandiya (TNM) should preserve its official logo and emerald/gold palette. For partner agencies or sister programmes, provision a new application below and customize its branding freely.', 'تعلیماتِ نقشبندیہ (TNM) کا سرکاری لوگو اور زمردی/سنہری رنگ برقرار رہنا چاہیے۔ شراکت دار اداروں یا ذیلی پروگراموں کے لیے نیچے نئی ایپلیکیشن بنائیں اور اس کی برانڈنگ آزادانہ تبدیل کریں۔')}
               </span>
             </div>
           )}
@@ -281,38 +283,38 @@ export default function ApplicationsPage() {
             <div className="space-y-3 lg:col-span-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#68756C]">Application Name</label>
+                  <label className="text-xs font-semibold text-[#68756C]">{L('Application Name', 'ایپلیکیشن کا نام')}</label>
                   <input required value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="tnm-input mt-1" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#68756C]">Short Name</label>
+                  <label className="text-xs font-semibold text-[#68756C]">{L('Short Name', 'مختصر نام')}</label>
                   <input required value={editForm.short_name} onChange={(e) => setEditForm({ ...editForm, short_name: e.target.value })} className="tnm-input mt-1" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#68756C]">Android Package ID</label>
+                  <label className="text-xs font-semibold text-[#68756C]">{L('Android Package ID', 'اینڈرائیڈ پیکیج آئی ڈی')}</label>
                   <input value={editForm.android_package_name} onChange={(e) => setEditForm({ ...editForm, android_package_name: e.target.value })} className="tnm-input mt-1 font-mono text-xs" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#68756C]">iOS Bundle ID</label>
+                  <label className="text-xs font-semibold text-[#68756C]">{L('iOS Bundle ID', 'آئی او ایس بنڈل آئی ڈی')}</label>
                   <input value={editForm.ios_bundle_id} onChange={(e) => setEditForm({ ...editForm, ios_bundle_id: e.target.value })} className="tnm-input mt-1 font-mono text-xs" />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[#68756C]">Logo Upload (PNG / JPG / WEBP) or URL</label>
+                <label className="text-xs font-semibold text-[#68756C]">{L('Logo Upload (PNG / JPG / WEBP) or URL', 'لوگو اپ لوڈ (PNG / JPG / WEBP) یا لنک')}</label>
                 <div className="mt-1 flex flex-col sm:flex-row gap-2">
                   <input
-                    placeholder="https://... (leave blank for default TNM logo)"
+                    placeholder={L('https://... (leave blank for default TNM logo)', 'https://... (بنیادی TNM لوگو کے لیے خالی چھوڑ دیں)')}
                     value={editForm.logo_url}
                     onChange={(e) => setEditForm({ ...editForm, logo_url: e.target.value })}
                     className="tnm-input flex-1"
                   />
                   <label className="tnm-btn-outline cursor-pointer shrink-0">
                     <Upload className="h-4 w-4" />
-                    {uploading ? 'Uploading...' : 'Upload Logo'}
+                    {uploading ? L('Uploading...', 'اپ لوڈ ہو رہا ہے...') : L('Upload Logo', 'لوگو اپ لوڈ کریں')}
                     <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleLogoUpload} />
                   </label>
                 </div>
@@ -320,7 +322,7 @@ export default function ApplicationsPage() {
 
               {/* Theme Presets */}
               <div>
-                <label className="text-xs font-semibold text-[#68756C] block mb-1.5">One-Click Theme Presets</label>
+                <label className="text-xs font-semibold text-[#68756C] block mb-1.5">{L('One-Click Theme Presets', 'ایک کلک تھیم پری سیٹس')}</label>
                 <div className="flex flex-wrap gap-2">
                   {THEME_PRESETS.map((preset) => (
                     <button
@@ -330,7 +332,15 @@ export default function ApplicationsPage() {
                       className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5DD] bg-white px-3 py-1 text-xs font-medium hover:bg-[#E8F4E9]"
                     >
                       <span className="h-3 w-3 rounded-full" style={{ backgroundColor: preset.theme.primary }} />
-                      {preset.name}
+                      {preset.name === 'Official TNM Emerald & Gold'
+                        ? L(preset.name, 'سرکاری TNM زمردی اور سنہری')
+                        : preset.name === 'Sapphire & Gold'
+                        ? L(preset.name, 'نیلم اور سنہری')
+                        : preset.name === 'Desert Teal & Amber'
+                        ? L(preset.name, 'صحرائی فیروزی اور عنبری')
+                        : preset.name === 'Burgundy Heritage & Gold'
+                        ? L(preset.name, 'برگنڈی ورثہ اور سنہری')
+                        : preset.name}
                     </button>
                   ))}
                 </div>
@@ -339,12 +349,12 @@ export default function ApplicationsPage() {
               {/* Individual Colour Pickers */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
                 {([
-                  ['primary', 'Primary Brand'],
-                  ['deepForest', 'Sidebar / Deep'],
-                  ['royalGold', 'Accent / Gold'],
-                  ['warmIvory', 'Card Ivory'],
-                  ['softMint', 'Soft Highlight'],
-                  ['background', 'App Background'],
+                  ['primary', L('Primary Brand', 'بنیادی برانڈ رنگ')],
+                  ['deepForest', L('Sidebar / Deep', 'سائیڈبار / گہرا رنگ')],
+                  ['royalGold', L('Accent / Gold', 'نمایاں / سنہری رنگ')],
+                  ['warmIvory', L('Card Ivory', 'کارڈ کا رنگ')],
+                  ['softMint', L('Soft Highlight', 'ہلکا نمایاں رنگ')],
+                  ['background', L('App Background', 'ایپ کا پس منظر')],
                 ] as [keyof ThemeConfig, string][]).map(([key, label]) => (
                   <label key={key} className="flex items-center gap-2 rounded-xl border border-[#DCE5DD] bg-white p-2.5 text-xs">
                     <input
@@ -377,7 +387,7 @@ export default function ApplicationsPage() {
             >
               <div className="space-y-3">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[#68756C]">
-                  Live White-Label App Preview
+                  {L('Live White-Label App Preview', 'لائیو وائٹ لیبل ایپ پیش نظارہ')}
                 </div>
                 <div
                   className="rounded-2xl p-4 text-white flex items-center gap-3"
@@ -394,8 +404,8 @@ export default function ApplicationsPage() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-serif font-bold text-sm truncate">{editForm.name || 'App Name'}</div>
-                    <div className="text-[11px] opacity-90">{editForm.short_name || 'SHORT'}</div>
+                    <div className="font-serif font-bold text-sm truncate">{editForm.name || L('App Name', 'ایپ کا نام')}</div>
+                    <div className="text-[11px] opacity-90">{editForm.short_name || L('SHORT', 'مختصر')}</div>
                   </div>
                 </div>
 
@@ -404,7 +414,7 @@ export default function ApplicationsPage() {
                   style={{ backgroundColor: editForm.theme_config.warmIvory, borderColor: editForm.theme_config.softMint }}
                 >
                   <div className="text-xs font-bold" style={{ color: editForm.theme_config.primary }}>
-                    Today&apos;s Spiritual Progress
+                    {L("Today's Spiritual Progress", 'آج کی روحانی پیش رفت')}
                   </div>
                   <div className="h-2 rounded-full mt-2 overflow-hidden" style={{ backgroundColor: editForm.theme_config.softMint }}>
                     <div className="h-full w-3/4 rounded-full" style={{ backgroundColor: editForm.theme_config.primary }} />
@@ -414,13 +424,13 @@ export default function ApplicationsPage() {
                       className="rounded-lg px-3 py-1 text-[11px] font-semibold text-white"
                       style={{ backgroundColor: editForm.theme_config.primary }}
                     >
-                      Primary Action
+                      {L('Primary Action', 'بنیادی عمل')}
                     </span>
                     <span
                       className="rounded-lg px-3 py-1 text-[11px] font-semibold text-[#18251D]"
                       style={{ backgroundColor: editForm.theme_config.royalGold }}
                     >
-                      Highlight
+                      {L('Highlight', 'نمایاں')}
                     </span>
                   </div>
                 </div>
@@ -432,10 +442,10 @@ export default function ApplicationsPage() {
                   onClick={() => setEditForm({ ...editForm, logo_url: '', theme_config: DEFAULT_TNM_THEME })}
                   className="tnm-btn-outline text-xs py-2 flex-1"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" /> Reset
+                  <RotateCcw className="h-3.5 w-3.5" /> {L('Reset', 'ری سیٹ')}
                 </button>
                 <button type="submit" disabled={saving} className="tnm-btn-primary text-xs py-2 flex-1">
-                  <Check className="h-3.5 w-3.5" /> {saving ? 'Saving...' : 'Save Branding'}
+                  <Check className="h-3.5 w-3.5" /> {saving ? L('Saving...', 'محفوظ ہو رہا ہے...') : L('Save Branding', 'برانڈنگ محفوظ کریں')}
                 </button>
               </div>
             </div>
@@ -445,18 +455,18 @@ export default function ApplicationsPage() {
 
       {/* Provision New White-Label Programme */}
       <form onSubmit={createApp} className="tnm-card p-5 space-y-3">
-        <h2 className="font-semibold text-[#18251D]">Provision New White-Label Programme (Agency / Sister App)</h2>
+        <h2 className="font-semibold text-[#18251D]">{L('Provision New White-Label Programme (Agency / Sister App)', 'نیا وائٹ لیبل پروگرام تیار کریں (ادارہ / ذیلی ایپ)')}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input required placeholder="Slug (e.g. meditation-1)" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} className="tnm-input" />
-          <input required placeholder="Application Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="tnm-input" />
-          <input required placeholder="Short Name (e.g. MED1)" value={form.short_name} onChange={(e) => setForm({ ...form, short_name: e.target.value })} className="tnm-input" />
+          <input required placeholder={L('Slug (e.g. meditation-1)', 'سلگ (مثلاً meditation-1)')} value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} className="tnm-input" />
+          <input required placeholder={L('Application Name', 'ایپلیکیشن کا نام')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="tnm-input" />
+          <input required placeholder={L('Short Name (e.g. MED1)', 'مختصر نام (مثلاً MED1)')} value={form.short_name} onChange={(e) => setForm({ ...form, short_name: e.target.value })} className="tnm-input" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input placeholder="Android Package Name" value={form.android_package_name} onChange={(e) => setForm({ ...form, android_package_name: e.target.value })} className="tnm-input" />
-          <input placeholder="iOS Bundle ID" value={form.ios_bundle_id} onChange={(e) => setForm({ ...form, ios_bundle_id: e.target.value })} className="tnm-input" />
+          <input placeholder={L('Android Package Name', 'اینڈرائیڈ پیکیج کا نام')} value={form.android_package_name} onChange={(e) => setForm({ ...form, android_package_name: e.target.value })} className="tnm-input" />
+          <input placeholder={L('iOS Bundle ID', 'آئی او ایس بنڈل آئی ڈی')} value={form.ios_bundle_id} onChange={(e) => setForm({ ...form, ios_bundle_id: e.target.value })} className="tnm-input" />
         </div>
         <button type="submit" className="tnm-btn-primary">
-          <Plus className="h-4 w-4" /> Provision Isolated Application
+          <Plus className="h-4 w-4" /> {L('Provision Isolated Application', 'الگ ایپلیکیشن تیار کریں')}
         </button>
       </form>
     </div>

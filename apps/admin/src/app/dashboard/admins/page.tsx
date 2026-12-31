@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { Shield, Plus } from 'lucide-react';
+import { useAdminLang } from '@/components/LanguageContext';
 
 export default function AdminsRbacPage() {
+  const { L } = useAdminLang();
   const [data, setData] = useState<any>({ roles: [], permissions: [], assignments: [] });
   const [roleName, setRoleName] = useState('');
   const [selectedPerms, setSelectedPerms] = useState<string[]>([]);
@@ -39,7 +41,7 @@ export default function AdminsRbacPage() {
       }),
     });
     if (res.ok) {
-      setMsg('Custom Super Admin role created and logged.');
+      setMsg(L('Custom Super Admin role created and logged.', 'حسبِ ضرورت سپر ایڈمن کردار بنایا اور لاگ کر دیا گیا۔'));
       setRoleName('');
       setSelectedPerms([]);
       load();
@@ -55,20 +57,20 @@ export default function AdminsRbacPage() {
     });
     const json = await res.json();
     if (res.ok) {
-      setMsg('Administrator role assigned and audited.');
+      setMsg(L('Administrator role assigned and audited.', 'ایڈمنسٹریٹر کا کردار تفویض اور آڈٹ کر دیا گیا۔'));
       setAssignEmail('');
       load();
     } else {
-      setMsg(json.error ?? 'Failed to assign role');
+      setMsg(json.error ?? L('Failed to assign role', 'کردار تفویض کرنے میں ناکامی'));
     }
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#18251D]">Multiple Super Admins & Granular RBAC</h1>
+        <h1 className="font-serif text-2xl font-bold text-[#18251D]">{L('Multiple Super Admins & Granular RBAC', 'متعدد سپر ایڈمنز اور تفصیلی اختیارات (RBAC)')}</h1>
         <p className="text-sm text-[#68756C]">
-          Create custom administrative roles with module-level permissions and audit every assignment
+          {L('Create custom administrative roles with module-level permissions and audit every assignment', 'ماڈیول کی سطح کے اختیارات کے ساتھ حسبِ ضرورت انتظامی کردار بنائیں اور ہر تفویض کا آڈٹ کریں')}
         </p>
       </div>
 
@@ -77,9 +79,9 @@ export default function AdminsRbacPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form onSubmit={createRole} className="tnm-card p-5 space-y-4">
           <h2 className="font-semibold text-[#18251D] flex items-center gap-2">
-            <Shield className="h-4 w-4 text-[#005522]" /> Create Custom Admin Role
+            <Shield className="h-4 w-4 text-[#005522]" /> {L('Create Custom Admin Role', 'حسبِ ضرورت ایڈمن کردار بنائیں')}
           </h2>
-          <input required placeholder="Role Name (e.g. Regional Supervisor)" value={roleName} onChange={(e) => setRoleName(e.target.value)} className="tnm-input" />
+          <input required placeholder={L('Role Name (e.g. Regional Supervisor)', 'کردار کا نام (مثلاً علاقائی نگران)')} value={roleName} onChange={(e) => setRoleName(e.target.value)} className="tnm-input" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto p-1">
             {(data.permissions ?? []).map((p: any) => (
               <label key={p.id} className="flex items-center gap-2 text-xs rounded-lg border border-[#DCE5DD] p-2 cursor-pointer hover:bg-[#E8F4E9]">
@@ -89,22 +91,22 @@ export default function AdminsRbacPage() {
             ))}
           </div>
           <button type="submit" className="tnm-btn-primary">
-            <Plus className="h-4 w-4" /> Create Role
+            <Plus className="h-4 w-4" /> {L('Create Role', 'کردار بنائیں')}
           </button>
         </form>
 
         <form onSubmit={assignAdmin} className="tnm-card p-5 space-y-4">
-          <h2 className="font-semibold text-[#18251D]">Assign Admin Account to Role</h2>
-          <input required type="email" placeholder="Registered User Email" value={assignEmail} onChange={(e) => setAssignEmail(e.target.value)} className="tnm-input" />
+          <h2 className="font-semibold text-[#18251D]">{L('Assign Admin Account to Role', 'ایڈمن اکاؤنٹ کو کردار تفویض کریں')}</h2>
+          <input required type="email" placeholder={L('Registered User Email', 'رجسٹرڈ صارف کا ای میل')} value={assignEmail} onChange={(e) => setAssignEmail(e.target.value)} className="tnm-input" />
           <select value={assignRoleId} onChange={(e) => setAssignRoleId(e.target.value)} className="tnm-input">
             {(data.roles ?? []).map((r: any) => (
               <option key={r.id} value={r.id}>{r.name}</option>
             ))}
           </select>
-          <button type="submit" className="tnm-btn-gold">Assign Role</button>
+          <button type="submit" className="tnm-btn-gold">{L('Assign Role', 'کردار تفویض کریں')}</button>
 
           <div className="pt-4 border-t border-[#DCE5DD] space-y-2">
-            <div className="text-xs font-semibold uppercase text-[#68756C]">Active Administrators</div>
+            <div className="text-xs font-semibold uppercase text-[#68756C]">{L('Active Administrators', 'فعال ایڈمنسٹریٹرز')}</div>
             {(data.assignments ?? []).map((a: any) => (
               <div key={a.id} className="text-xs flex justify-between py-1.5 border-b border-[#DCE5DD]/60">
                 <span>{a.profiles?.full_name} ({a.profiles?.email})</span>

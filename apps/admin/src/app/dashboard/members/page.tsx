@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Search, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { useAdminLang } from '@/components/LanguageContext';
 
 export default function MembersPage() {
+  const { L, statusLabel } = useAdminLang();
   const [members, setMembers] = useState<any[]>([]);
   const [stages, setStages] = useState<any[]>([]);
   const [sabaqList, setSabaqList] = useState<any[]>([]);
@@ -39,7 +41,12 @@ export default function MembersPage() {
       body: JSON.stringify({ membershipId, status: newStatus }),
     });
     if (res.ok) {
-      setMsg(`Member status updated to ${newStatus}.`);
+      setMsg(
+        L(
+          `Member status updated to ${newStatus}.`,
+          `رکن کی حیثیت ${statusLabel(newStatus)} پر اپ ڈیٹ کر دی گئی۔`
+        )
+      );
       load();
     }
   }
@@ -52,7 +59,7 @@ export default function MembersPage() {
       body: JSON.stringify({ action: 'assign_stage', applicationId, memberId, stageId }),
     });
     if (res.ok) {
-      setMsg('Stage assignment updated and audited.');
+      setMsg(L('Stage assignment updated and audited.', 'درجہ کی تفویض اپ ڈیٹ اور آڈٹ کر دی گئی۔'));
       load();
     }
   }
@@ -65,7 +72,7 @@ export default function MembersPage() {
       body: JSON.stringify({ action: 'assign_sabaq', applicationId, memberId, sabaqId }),
     });
     if (res.ok) {
-      setMsg('Sabaq assignment updated and audited.');
+      setMsg(L('Sabaq assignment updated and audited.', 'سبق کی تفویض اپ ڈیٹ اور آڈٹ کر دی گئی۔'));
       load();
     }
   }
@@ -73,9 +80,14 @@ export default function MembersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#18251D]">Member Management</h1>
+        <h1 className="font-serif text-2xl font-bold text-[#18251D]">
+          {L('Member Management', 'اراکین کا انتظام')}
+        </h1>
         <p className="text-sm text-[#68756C]">
-          Search members, manage account status, and assign Sabaq or Stage (1–35)
+          {L(
+            'Search members, manage account status, and assign Sabaq or Stage (1–35)',
+            'اراکین تلاش کریں، اکاؤنٹ کی حیثیت منظم کریں، اور سبق یا درجہ (1–35) تفویض کریں'
+          )}
         </p>
       </div>
 
@@ -86,7 +98,10 @@ export default function MembersPage() {
           </span>
           <input
             type="text"
-            placeholder="Search by name, email, member ID, or mobile..."
+            placeholder={L(
+              'Search by name, email, member ID, or mobile...',
+              'نام، ای میل، ممبر آئی ڈی، یا موبائل سے تلاش کریں...'
+            )}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && load()}
@@ -94,13 +109,13 @@ export default function MembersPage() {
           />
         </div>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="tnm-input sm:w-44">
-          <option value="all">All Statuses</option>
-          <option value="approved">Approved</option>
-          <option value="pending">Pending</option>
-          <option value="rejected">Rejected</option>
-          <option value="suspended">Suspended</option>
+          <option value="all">{L('All Statuses', 'تمام حیثیتیں')}</option>
+          <option value="approved">{L('Approved', 'منظور شدہ')}</option>
+          <option value="pending">{L('Pending', 'زیرِ التواء')}</option>
+          <option value="rejected">{L('Rejected', 'مسترد')}</option>
+          <option value="suspended">{L('Suspended', 'معطل')}</option>
         </select>
-        <button onClick={load} className="tnm-btn-primary">Search</button>
+        <button onClick={load} className="tnm-btn-primary">{L('Search', 'تلاش کریں')}</button>
       </div>
 
       {msg && (
@@ -113,18 +128,18 @@ export default function MembersPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F7F8F4] text-xs uppercase text-[#68756C] border-b border-[#DCE5DD]">
             <tr>
-              <th className="px-4 py-3">Member</th>
-              <th className="px-4 py-3">App / Status</th>
-              <th className="px-4 py-3">Current Stage</th>
-              <th className="px-4 py-3">Current Sabaq</th>
-              <th className="px-4 py-3 text-right">Actions</th>
+              <th className="px-4 py-3">{L('Member', 'رکن')}</th>
+              <th className="px-4 py-3">{L('App / Status', 'ایپ / حیثیت')}</th>
+              <th className="px-4 py-3">{L('Current Stage', 'موجودہ درجہ')}</th>
+              <th className="px-4 py-3">{L('Current Sabaq', 'موجودہ سبق')}</th>
+              <th className="px-4 py-3 text-right">{L('Actions', 'اقدامات')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#DCE5DD]">
             {loading ? (
-              <tr><td colSpan={5} className="p-8 text-center text-[#68756C]">Loading members...</td></tr>
+              <tr><td colSpan={5} className="p-8 text-center text-[#68756C]">{L('Loading members...', 'اراکین لوڈ ہو رہے ہیں...')}</td></tr>
             ) : members.length === 0 ? (
-              <tr><td colSpan={5} className="p-8 text-center text-[#68756C]">No matching members found.</td></tr>
+              <tr><td colSpan={5} className="p-8 text-center text-[#68756C]">{L('No matching members found.', 'کوئی مماثل رکن نہیں ملا۔')}</td></tr>
             ) : (
               members.map((m) => (
                 <tr key={m.id} className="hover:bg-[#FFFDF5]">
@@ -140,7 +155,7 @@ export default function MembersPage() {
                   <td className="px-4 py-3">
                     <div className="text-xs font-semibold text-[#005522]">{m.applications?.short_name}</div>
                     <span className="inline-block mt-1 rounded-full px-2 py-0.5 text-[11px] font-semibold capitalize bg-[#E8F4E9] text-[#18251D]">
-                      {m.status}
+                      {statusLabel(m.status)}
                     </span>
                   </td>
                   <td className="px-4 py-3">
@@ -149,12 +164,12 @@ export default function MembersPage() {
                       onChange={(e) => assignStage(m.application_id, m.user_id, e.target.value)}
                       className="tnm-input py-1.5 text-xs"
                     >
-                      <option value="">Unassigned</option>
+                      <option value="">{L('Unassigned', 'غیر تفویض شدہ')}</option>
                       {stages
                         .filter((s) => s.application_id === m.application_id)
                         .map((s) => (
                           <option key={s.id} value={s.id}>
-                            Stage {s.stage_number}: {s.name}
+                            {L('Stage', 'درجہ')} {s.stage_number}: {s.name}
                           </option>
                         ))}
                     </select>
@@ -165,7 +180,7 @@ export default function MembersPage() {
                       onChange={(e) => assignSabaq(m.application_id, m.user_id, e.target.value)}
                       className="tnm-input py-1.5 text-xs"
                     >
-                      <option value="">Unassigned</option>
+                      <option value="">{L('Unassigned', 'غیر تفویض شدہ')}</option>
                       {sabaqList
                         .filter((s) => s.application_id === m.application_id)
                         .map((s) => (
@@ -181,14 +196,14 @@ export default function MembersPage() {
                         onClick={() => updateStatus(m.id, 'approved')}
                         className="inline-flex items-center gap-1 rounded-lg bg-[#005522] px-3 py-1.5 text-xs font-semibold text-white"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5" /> Activate
+                        <CheckCircle2 className="h-3.5 w-3.5" /> {L('Activate', 'فعال کریں')}
                       </button>
                     ) : (
                       <button
                         onClick={() => updateStatus(m.id, 'suspended')}
                         className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white"
                       >
-                        <ShieldAlert className="h-3.5 w-3.5" /> Suspend
+                        <ShieldAlert className="h-3.5 w-3.5" /> {L('Suspend', 'معطل کریں')}
                       </button>
                     )}
                   </td>

@@ -27,41 +27,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const loadMemberContext = useCallback(async (activeSession: Session | null) => {
-    const appSlug = process.env.EXPO_PUBLIC_APP_SLUG ?? 'tnm';
-    const { data: appRow } = await supabase
-      .from('applications')
-      .select('*')
-      .eq('slug', appSlug)
-      .maybeSingle();
-    setApplication((appRow as ApplicationRecord) ?? null);
+    setLoading(true);
+    try {
+      const appSlug = process.env.EXPO_PUBLIC_APP_SLUG || 'tnm';
+      const { data: appRow } = await supabase
+        .from('applications')
+        .select('*')
+        .eq('slug', appSlug)
+        .maybeSingle();
+      setApplication((appRow as ApplicationRecord) ?? null);
 
-    if (!activeSession?.user) {
-      setProfile(null);
-      setMembership(null);
+      if (!activeSession?.user) {
+        setProfile(null);
+        setMembership(null);
+        return;
+      }
+
+      const uid = activeSession.user.id;
+      const [profRes, memRes] = await Promise.all([
+        supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
+        appRow
+          ? supabase
+              .from('application_memberships')
+              .select('*')
+              .eq('user_id', uid)
+              .eq('application_id', appRow.id)
+              .maybeSingle()
+          : Promise.resolve({ data: null }),
+      ]);
+
+      const prof = (profRes.data as ProfileRecord) ?? null;
+      setProfile(prof);
+      if (prof?.preferred_language) {
+        setLangState(prof.preferred_language);
+      }
+      setMembership((memRes.data as MembershipRecord) ?? null);
+    } finally {
       setLoading(false);
-      return;
     }
-
-    const uid = activeSession.user.id;
-    const [profRes, memRes] = await Promise.all([
-      supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
-      appRow
-        ? supabase
-            .from('application_memberships')
-            .select('*')
-            .eq('user_id', uid)
-            .eq('application_id', appRow.id)
-            .maybeSingle()
-        : Promise.resolve({ data: null }),
-    ]);
-
-    const prof = (profRes.data as ProfileRecord) ?? null;
-    setProfile(prof);
-    if (prof?.preferred_language) {
-      setLangState(prof.preferred_language);
-    }
-    setMembership((memRes.data as MembershipRecord) ?? null);
-    setLoading(false);
   }, []);
 
   useEffect(() => {
